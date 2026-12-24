@@ -1,0 +1,6 @@
+{
+  "name": "희망의 숲",
+  "description": "친구와 함께 신비로운 밤의 숲을 탐험하고 편지 우체국에서 마음을 주고받는 판타지 게임형 디지털 우체통",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

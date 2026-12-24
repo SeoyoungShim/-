@@ -1,0 +1,32 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Core Forest of Hope (희망의 숲) Brand Palette
+val MidnightNavy = Color(0xFF17182F)
+val DeepNight = Color(0xFF0E1022)
+val TwilightPurple = Color(0xFF51416F)
+val TwilightPurpleDark = Color(0xFF2D2547)
+val DreamLavender = Color(0xFFA89BCB)
+val SoftLavenderMist = Color(0xFFD6CEE9)
+val ForestGreen = Color(0xFF294B3C)
+val ForestGreenLight = Color(0xFF3E6F57)
+val ForestShadow = Color(0xFF142921)
+val MoonlightBlue = Color(0xFFC4D6E8)
+val StarlightGold = Color(0xFFF6CE85)
+val StarlightGoldDeep = Color(0xFFE0A94E)
+val LanternAmber = Color(0xFFF2A649)
+val LetterCream = Color(0xFFF6EBD9)
+val LetterCreamWarm = Color(0xFFEDDDC2)
+val LetterLavender = Color(0xFFECE6F5)
+val LetterMoonlight = Color(0xFFE3ECF5)
+val InkBrown = Color(0xFF3D2E2A)
+val InkSoft = Color(0xFF6B564E)
+val MailboxRed = Color(0xFFC94A4A)
+val WaxCrimson = Color(0xFFB33939)
+val FlowerPink = Color(0xFFE8A5C4)
+val PondBlue = Color(0xFF2E4D7A)
+val GlassNavy = Color(0xCC17182F)
+val GlassPurple = Color(0xB82C2545)
+val GoldBorder = Color(0x66F6CE85)
+val LavenderBorder = Color(0x55A89BCB)

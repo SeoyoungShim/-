@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">희망의 숲</string>
+    <string name="brand_english">FOREST OF HOPE</string>
+    <string name="brand_slogan">가장 소중한 마음이 머무는 곳</string>
+    <string name="brand_sub_slogan">너와 나의 마음이 별빛처럼 피어나는 숲</string>
+    <string name="welcome_title">어서 와요, 희망의 숲에.</string>
+    <string name="enter_forest_cta">숲속을 탐험해볼까요?</string>
+    <string name="mailbox_prompt">누군가 너에게 마음을 보냈어.</string>
+    <string name="mailbox_open_cta">편지를 열어볼까?</string>
+    <string name="mailbox_empty_prompt">아직 도착한 새 편지가 없어요. 먼저 마음을 남겨볼까요?</string>
+    <string name="closing_line_primary">언제든, 다시 찾아와요.</string>
+    <string name="closing_line_secondary">우리의 마음은 계속될 거예요.</string>
+    <string name="letter_arrived_badge">친구가 보낸 편지가 도착했어요!</string>
+    <string name="auth_google_button">Google 계정으로 숲 입장하기</string>
+    <string name="auth_subtitle">친구와 나만의 편지 우체국을 간직하려면\nGoogle 계정으로 안전하게 입장해 주세요.</string>
+    <string name="action_close">닫기</string>
+    <string name="action_confirm">확인</string>
+    <string name="action_back_to_forest">숲으로 돌아가기</string>
+    <string name="action_write_letter">편지 쓰기</string>
+    <string name="action_send_letter">우체통에 넣기</string>
+    <string name="action_invite_friend">친구 초대하기</string>
+    <string name="action_sign_out">로그아웃</string>
+    <string name="cd_settings">설정</string>
+    <string name="cd_sound">배경음 켜기/끄기</string>
+    <string name="cd_pause">메뉴 열기</string>
+    <string name="cd_run">달리기</string>
+    <string name="cd_avatar">탐험가 캐릭터 초상화</string>
+    <string name="cd_forest_bg">별빛이 빛나는 희망의 숲 밤풍경</string>
+    <string name="cd_post_office_bg">따뜻한 불빛이 켜진 숲속 나무 우체국</string>
+    <string name="cd_closing_bg">별빛과 꽃잎이 흐르는 밤하늘 숲</string>
+    <string name="cd_envelope">밀랍 봉인이 찍힌 빛나는 편지 봉투</string>
+</resources>

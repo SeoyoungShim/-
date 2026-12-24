@@ -1,0 +1,212 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'displayName', 'activeForestId', 'soundEnabled', 'createdAt', 'updatedAt']) &&
+        isValidString(data.userId, 1, 128) &&
+        isValidString(data.displayName, 1, 40) &&
+        (!('activeForestId' in data) || isValidString(data.activeForestId, 1, 128)) &&
+        (!('soundEnabled' in data) || data.soundEnabled is bool) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidForest(data) {
+      return data.keys().hasAll(['inviteCode', 'title', 'ownerUid', 'ownerName', 'memberUids', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['inviteCode', 'title', 'ownerUid', 'ownerName', 'friendUid', 'friendName', 'memberUids', 'welcomeNote', 'discoveredSecrets', 'createdAt', 'updatedAt']) &&
+        isValidString(data.inviteCode, 4, 32) &&
+        data.inviteCode.matches('^[a-zA-Z0-9_\\-]+$') &&
+        isValidString(data.title, 1, 60) &&
+        isValidString(data.ownerUid, 1, 128) &&
+        isValidString(data.ownerName, 1, 40) &&
+        (!('friendUid' in data) || isValidString(data.friendUid, 1, 128)) &&
+        (!('friendName' in data) || isValidString(data.friendName, 1, 40)) &&
+        data.memberUids is list &&
+        data.memberUids.size() >= 1 &&
+        data.memberUids.size() <= 2 &&
+        data.memberUids[0] is string &&
+        (data.memberUids.size() == 1 || data.memberUids[1] is string) &&
+        (!('welcomeNote' in data) || isValidString(data.welcomeNote, 0, 500)) &&
+        (!('discoveredSecrets' in data) || (data.discoveredSecrets is int && data.discoveredSecrets >= 0 && data.discoveredSecrets <= 20)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLetter(data) {
+      return data.keys().hasAll(['forestId', 'senderUid', 'senderName', 'recipientName', 'body', 'stampStyle', 'paperTone', 'doodleStyle', 'memberUids', 'readByUids', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['forestId', 'senderUid', 'senderName', 'recipientName', 'body', 'stampStyle', 'paperTone', 'doodleStyle', 'memberUids', 'readByUids', 'createdAt', 'updatedAt']) &&
+        isValidString(data.forestId, 4, 128) &&
+        isValidString(data.senderUid, 1, 128) &&
+        isValidString(data.senderName, 1, 40) &&
+        isValidString(data.recipientName, 1, 40) &&
+        isValidString(data.body, 1, 2000) &&
+        data.stampStyle in ['STAR', 'FLOWER', 'MOON', 'HEART'] &&
+        data.paperTone in ['CREAM', 'LAVENDER', 'MOONLIGHT'] &&
+        data.doodleStyle in ['CAT', 'STAR', 'FLOWER', 'NONE'] &&
+        data.memberUids is list &&
+        data.memberUids.size() >= 1 &&
+        data.memberUids.size() <= 2 &&
+        data.memberUids[0] is string &&
+        (data.memberUids.size() == 1 || data.memberUids[1] is string) &&
+        data.readByUids is list &&
+        data.readByUids.size() >= 0 &&
+        data.readByUids.size() <= 2 &&
+        (data.readByUids.size() == 0 || data.readByUids[0] is string) &&
+        (data.readByUids.size() < 2 || data.readByUids[1] is string) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if isSignedIn() && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming()) &&
+        incoming().userId == request.auth.uid;
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        request.auth.uid == userId &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'activeForestId', 'soundEnabled', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    match /forests/{forestId} {
+      // Single-doc get allowed for members OR for an invitee peeking an open 1-member forest by exact secret code.
+      allow get: if isSignedIn() &&
+        isValidId(forestId) &&
+        (request.auth.uid in existing().memberUids || existing().memberUids.size() < 2);
+
+      // List strictly scoped to forests the user belongs to.
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+      allow create: if isSignedIn() &&
+        isValidId(forestId) &&
+        isValidForest(incoming()) &&
+        incoming().inviteCode == forestId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().memberUids.size() == 1 &&
+        incoming().memberUids[0] == request.auth.uid &&
+        !('friendUid' in incoming());
+
+      allow update: if isSignedIn() &&
+        isValidId(forestId) &&
+        isValidForest(incoming()) &&
+        incoming().inviteCode == existing().inviteCode &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          // Action 1: Invited friend joins a 1-member forest
+          (
+            existing().memberUids.size() == 1 &&
+            !(request.auth.uid in existing().memberUids) &&
+            incoming().memberUids.size() == 2 &&
+            existing().ownerUid in incoming().memberUids &&
+            request.auth.uid in incoming().memberUids &&
+            incoming().friendUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['friendUid', 'friendName', 'memberUids', 'updatedAt'])
+          ) ||
+          // Action 2: Current member updates names, title, or welcome note
+          (
+            request.auth.uid in existing().memberUids &&
+            incoming().memberUids == existing().memberUids &&
+            (!('friendUid' in existing()) || incoming().friendUid == existing().friendUid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['ownerName', 'friendName', 'title', 'welcomeNote', 'updatedAt'])
+          ) ||
+          // Action 3: Current member updates discovered forest secrets count
+          (
+            request.auth.uid in existing().memberUids &&
+            incoming().memberUids == existing().memberUids &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['discoveredSecrets', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isSignedIn() && isValidId(forestId) && existing().ownerUid == request.auth.uid;
+
+      match /letters/{letterId} {
+        allow get: if isSignedIn() &&
+          isValidId(forestId) &&
+          isValidId(letterId) &&
+          request.auth.uid in existing().memberUids;
+
+        allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+        allow create: if isSignedIn() &&
+          isValidId(forestId) &&
+          isValidId(letterId) &&
+          isValidLetter(incoming()) &&
+          incoming().forestId == forestId &&
+          incoming().senderUid == request.auth.uid &&
+          request.auth.uid in incoming().memberUids &&
+          incoming().readByUids.size() <= 1 &&
+          (incoming().readByUids.size() == 0 || incoming().readByUids[0] == request.auth.uid) &&
+          exists(/databases/$(database)/documents/forests/$(forestId)) &&
+          request.auth.uid in get(/databases/$(database)/documents/forests/$(forestId)).data.memberUids &&
+          incoming().memberUids == get(/databases/$(database)/documents/forests/$(forestId)).data.memberUids;
+
+        allow update: if isSignedIn() &&
+          isValidId(forestId) &&
+          isValidId(letterId) &&
+          isValidLetter(incoming()) &&
+          request.auth.uid in existing().memberUids &&
+          incoming().forestId == existing().forestId &&
+          incoming().senderUid == existing().senderUid &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            // Action 1: Mark letter read
+            (
+              incoming().memberUids == existing().memberUids &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['readByUids', 'updatedAt'])
+            ) ||
+            // Action 2: Sync denormalized memberUids after invited friend joins parent forest
+            (
+              incoming().memberUids == get(/databases/$(database)/documents/forests/$(forestId)).data.memberUids &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isSignedIn() &&
+          isValidId(forestId) &&
+          isValidId(letterId) &&
+          existing().senderUid == request.auth.uid;
+      }
+    }
+  }
+}

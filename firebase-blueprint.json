@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user preferences and active Forest of Hope reference.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Explorer display name shown in letters."
+        },
+        "activeForestId": {
+          "type": "string",
+          "description": "Currently selected forest invite code ID."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether soft forest sound ambience toggle is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Forest": {
+      "title": "Forest",
+      "description": "Shared Forest of Hope mailbox room for up to two close friends.",
+      "type": "object",
+      "properties": {
+        "inviteCode": {
+          "type": "string",
+          "description": "Invite code matching the document ID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Custom forest title, defaulting to 희망의 숲."
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "UID of the creator who opened the forest."
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Nickname of the forest creator."
+        },
+        "friendUid": {
+          "type": "string",
+          "description": "UID of the invited friend once joined."
+        },
+        "friendName": {
+          "type": "string",
+          "description": "Nickname of the invited friend once joined."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of 1 to 2 member UIDs."
+        },
+        "welcomeNote": {
+          "type": "string",
+          "description": "Optional opening letter note left by the creator for the invited friend."
+        },
+        "discoveredSecrets": {
+          "type": "integer",
+          "description": "Number of hidden forest memories discovered."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["inviteCode", "title", "ownerUid", "ownerName", "memberUids", "createdAt", "updatedAt"]
+    },
+    "Letter": {
+      "title": "Letter",
+      "description": "Handwritten-style letter stored in a forest post office.",
+      "type": "object",
+      "properties": {
+        "forestId": {
+          "type": "string",
+          "description": "Parent forest ID."
+        },
+        "senderUid": {
+          "type": "string",
+          "description": "UID of the letter sender."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Name of the sender displayed at the bottom of the letter."
+        },
+        "recipientName": {
+          "type": "string",
+          "description": "Name of the recipient addressed at the top of the letter."
+        },
+        "body": {
+          "type": "string",
+          "description": "Warm letter content."
+        },
+        "stampStyle": {
+          "type": "string",
+          "enum": ["STAR", "FLOWER", "MOON", "HEART"],
+          "description": "Wax seal emblem style."
+        },
+        "paperTone": {
+          "type": "string",
+          "enum": ["CREAM", "LAVENDER", "MOONLIGHT"],
+          "description": "Parchment paper tint."
+        },
+        "doodleStyle": {
+          "type": "string",
+          "enum": ["CAT", "STAR", "FLOWER", "NONE"],
+          "description": "Small storybook corner illustration."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized member UIDs copied from parent forest."
+        },
+        "readByUids": {
+          "type": "array",
+          "description": "Member UIDs who have opened and read this letter."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["forestId", "senderUid", "senderName", "recipientName", "body", "stampStyle", "paperTone", "doodleStyle", "memberUids", "readByUids", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences."
+    },
+    "/forests/{forestId}": {
+      "schema": { "$ref": "#/entities/Forest" },
+      "description": "Two-friend Forest of Hope rooms accessible by invite code."
+    },
+    "/forests/{forestId}/letters/{letterId}": {
+      "schema": { "$ref": "#/entities/Letter" },
+      "description": "Letters exchanged inside a specific Forest of Hope."
+    }
+  }
+}
