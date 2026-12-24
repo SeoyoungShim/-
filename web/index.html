@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#17182F" />
+  <title>희망의 숲 · FOREST OF HOPE</title>
+  <link rel="icon" type="image/jpeg" href="./assets/favicon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 1. Title / Start Screen -->
+    <section id="screen-title" class="screen active" aria-label="희망의 숲 시작 화면">
+      <img class="bg-image" src="./assets/title-bg.jpg" alt="별빛이 빛나는 희망의 숲 밤풍경" />
+      <div class="bg-scrim title-scrim"></div>
+      <canvas class="fx-canvas" data-fx="title" aria-hidden="true"></canvas>
+
+      <div class="safe-column title-layout">
+        <header class="top-bar">
+          <button id="btn-title-invite" class="glass-pill" type="button">
+            <span class="pill-icon" aria-hidden="true">✦</span>
+            <span id="title-forest-label">친구 초대 / 입장</span>
+          </button>
+          <div class="top-actions">
+            <button id="btn-title-settings" class="glass-icon-btn" type="button" aria-label="설정">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+            <button id="btn-sound-toggle" class="glass-icon-btn" type="button" aria-label="배경음 켜기/끄기">
+              <svg id="icon-sound-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="hero-copy">
+          <div class="envelope-glyph" aria-hidden="true">
+            <svg viewBox="0 0 64 46" width="52" height="38" fill="none" stroke="#F6CE85" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="6" width="56" height="34" rx="5"/>
+              <path d="M6 8L32 27L58 8"/>
+            </svg>
+          </div>
+          <h1 class="brand-title">희망의 숲</h1>
+          <p class="brand-english">FOREST OF HOPE</p>
+          <p class="brand-slogan">가장 소중한 마음이 머무는 곳</p>
+          <p class="brand-sub">너와 나의 마음이 별빛처럼 피어나는 숲</p>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="signpost-row">
+          <div class="wood-sign">어서 와요, 희망의 숲에. ♥</div>
+        </div>
+
+        <div class="title-character" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="108" height="108">
+            <ellipse cx="60" cy="111" rx="28" ry="6" fill="rgba(10,12,26,0.45)"/>
+            <rect x="45" y="96" width="11" height="12" rx="4" fill="#47332F"/>
+            <rect x="64" y="96" width="11" height="12" rx="4" fill="#47332F"/>
+            <path d="M40 58 L80 58 L90 100 L30 100 Z" fill="#F6EBD9" stroke="#C4B4C9" stroke-width="1.5"/>
+            <line x1="43" y1="60" x2="77" y2="85" stroke="#6B422E" stroke-width="4" stroke-linecap="round"/>
+            <rect x="64" y="76" width="20" height="16" rx="5" fill="#7D4E35"/>
+            <path d="M60 16 C92 16 94 60 86 76 C74 84 46 84 34 76 C26 60 28 16 60 16 Z" fill="#33262A"/>
+            <circle cx="74" cy="36" r="4" fill="#F6CE85"/>
+          </svg>
+        </div>
+
+        <div id="title-status-chip" class="status-chip hidden"></div>
+
+        <button id="btn-enter-forest" class="cta-pill" type="button">
+          <span>숲속을 탐험해볼까요?</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Playable 2D Forest Exploration Screen -->
+    <section id="screen-explore" class="screen" aria-label="희망의 숲 탐험 화면">
+      <canvas id="forest-canvas" tabindex="0" aria-label="방향키나 WASD, 조이스틱으로 탐험하는 2D 판타지 숲"></canvas>
+
+      <div class="hud-layer">
+        <div class="hud-top">
+          <div id="dialogue-bubble" class="dialogue-bubble">
+            <img class="avatar-img" src="./assets/avatar.jpg" alt="탐험가 캐릭터 초상화" />
+            <div class="dialogue-text">
+              <span id="dialogue-content">어? 저기…! 희망의 숲 우체국이 보여요!</span>
+            </div>
+          </div>
+
+          <div class="hud-top-right">
+            <div class="forest-status-badge">
+              <strong id="hud-forest-title">희망의 숲</strong>
+              <span id="hud-secret-count">비밀 0/4</span>
+            </div>
+            <button id="btn-explore-menu" class="glass-icon-btn" type="button" aria-label="메뉴 열기">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div id="interact-prompt" class="interact-prompt hidden">
+          <div id="interact-prompt-card" class="prompt-card">
+            <p id="interact-prompt-text">누군가 너에게 마음을 보냈어.</p>
+            <button id="btn-interact" class="gold-btn" type="button">편지를 열어볼까?</button>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div id="joystick" class="joystick" aria-label="캐릭터 이동 조이스틱">
+            <div class="joy-arrows" aria-hidden="true">
+              <span class="up">‹</span>
+              <span class="down">‹</span>
+              <span class="left">‹</span>
+              <span class="right">‹</span>
+            </div>
+            <div id="joystick-knob" class="joystick-knob"></div>
+          </div>
+
+          <div class="hud-bottom-right">
+            <div id="explore-hint" class="mini-hint hidden">✦ 발자국을 따라 우체국으로</div>
+            <button id="btn-run" class="run-btn" type="button" aria-label="달리기">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><circle cx="13.5" cy="5.5" r="2"/><path d="M9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Wooden Post Office Screen -->
+    <section id="screen-post-office" class="screen" aria-label="숲속 나무 우체국">
+      <img class="bg-image" src="./assets/post-office-bg.jpg" alt="따뜻한 불빛이 켜진 숲속 나무 우체국" />
+      <div class="bg-scrim post-scrim"></div>
+      <canvas class="fx-canvas" data-fx="post" aria-hidden="true"></canvas>
+
+      <div class="safe-column post-layout">
+        <header class="top-bar">
+          <button id="btn-post-back" class="glass-icon-btn" type="button" aria-label="숲으로 돌아가기">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <div class="glass-pill static-pill">
+            <span id="post-forest-title">희망의 숲 우체국</span>
+          </div>
+          <button id="btn-post-invite" class="glass-icon-btn" type="button" aria-label="친구 초대하기">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          </button>
+        </header>
+
+        <div id="post-hero-unread" class="hero-unread-card hidden" role="button" tabindex="0">
+          <div class="wax-envelope-wrap">
+            <div class="orbit-ring"></div>
+            <div class="css-envelope">
+              <div class="css-envelope-flap"></div>
+              <div class="wax-seal">★</div>
+            </div>
+          </div>
+          <div class="arrived-badge">친구가 보낸 편지가 도착했어요!</div>
+          <p id="post-hero-sender" class="hero-sender">눌러서 따뜻한 마음을 열어볼까요?</p>
+        </div>
+
+        <div class="post-actions">
+          <button id="btn-open-write" class="gold-btn flex-1" type="button">✎ 편지 쓰기</button>
+          <button id="btn-post-explore" class="outline-btn" type="button">숲 탐험</button>
+        </div>
+
+        <div class="archive-header">
+          <h2 id="archive-title">우체통에 쌓인 마음 (0)</h2>
+          <span id="archive-unread-count" class="unread-tag hidden"></span>
+        </div>
+
+        <div id="letter-list" class="letter-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. Letter Reveal Screen -->
+    <section id="screen-letter" class="screen" aria-label="손편지 열람 화면">
+      <img class="bg-image" src="./assets/closing-bg.jpg" alt="" />
+      <div class="bg-scrim letter-scrim"></div>
+      <canvas class="fx-canvas" data-fx="letter" aria-hidden="true"></canvas>
+
+      <div class="safe-column letter-layout">
+        <div class="letter-top-row">
+          <button id="btn-letter-close-top" class="glass-icon-btn" type="button" aria-label="편지 닫기">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="letter-stage">
+          <!-- Stage 1: Sealed Envelope -->
+          <div id="letter-stage-sealed" class="sealed-stage" role="button" tabindex="0">
+            <div class="wax-envelope-wrap large">
+              <div class="orbit-ring"></div>
+              <div class="css-envelope">
+                <div class="css-envelope-flap"></div>
+                <div id="reveal-seal" class="wax-seal">★</div>
+              </div>
+            </div>
+            <div class="gold-pill-label">밀랍 봉인을 눌러 편지를 열어보세요 ✦</div>
+            <p id="reveal-sender-hint" class="reveal-hint"></p>
+          </div>
+
+          <!-- Stage 2: Unfolded Cream Parchment Letter -->
+          <article id="letter-stage-open" class="parchment-card hidden">
+            <div class="corner-blossoms" aria-hidden="true">✿ ❀</div>
+            <div id="letter-doodle" class="corner-doodle" aria-hidden="true"></div>
+            <p id="letter-recipient" class="letter-greeting"></p>
+            <p id="letter-body" class="letter-body"></p>
+            <div class="letter-divider"></div>
+            <div class="letter-footer">
+              <span id="letter-stamp-label" class="letter-meta"></span>
+              <span id="letter-signature" class="letter-signature"></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="letter-bottom-row">
+          <button id="btn-letter-close" class="cream-btn hidden" type="button">닫기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Closing Night Forest Screen -->
+    <section id="screen-closing" class="screen" aria-label="마무리 밤하늘 숲 화면">
+      <img class="bg-image" src="./assets/closing-bg.jpg" alt="별빛과 꽃잎이 흐르는 밤하늘 숲" />
+      <div class="bg-scrim closing-scrim"></div>
+      <canvas class="fx-canvas" data-fx="closing" aria-hidden="true"></canvas>
+
+      <div class="safe-column closing-layout">
+        <div class="wax-envelope-wrap">
+          <div class="orbit-ring"></div>
+          <div class="css-envelope">
+            <div class="css-envelope-flap"></div>
+            <div class="wax-seal">♥</div>
+          </div>
+        </div>
+        <h2 class="closing-primary">언제든, 다시 찾아와요. ♥</h2>
+        <p class="closing-secondary">우리의 마음은 계속될 거예요.</p>
+        <button id="btn-closing-confirm" class="cta-pill compact" type="button">확인</button>
+      </div>
+    </section>
+
+    <!-- Write Letter Modal -->
+    <div id="modal-write" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="write-modal-title">
+      <div class="modal-backdrop" data-close="modal-write"></div>
+      <div class="modal-panel">
+        <h2 id="write-modal-title">마음을 담은 편지 쓰기</h2>
+        <p class="modal-sub">친구에게 전하고 싶은 위로와 희망을 적어 보세요.</p>
+
+        <label class="field-label" for="input-recipient">받는 친구 이름</label>
+        <input id="input-recipient" class="field-input" maxlength="40" placeholder="예: 서영" />
+
+        <label class="field-label" for="input-body">따뜻한 편지 내용</label>
+        <textarea id="input-body" class="field-textarea" maxlength="2000" rows="5" placeholder="오늘도 수고했어 :) 항상 네가 있어서 정말 행복해!"></textarea>
+
+        <div class="chip-group">
+          <span class="field-label">밀랍 봉인</span>
+          <div class="chips" id="chips-stamp">
+            <button type="button" class="chip active" data-value="STAR">별빛</button>
+            <button type="button" class="chip" data-value="FLOWER">들꽃</button>
+            <button type="button" class="chip" data-value="MOON">초승달</button>
+            <button type="button" class="chip" data-value="HEART">마음</button>
+          </div>
+        </div>
+
+        <div class="chip-group">
+          <span class="field-label">편지지 색감</span>
+          <div class="chips" id="chips-paper">
+            <button type="button" class="chip active" data-value="CREAM">크림 종이</button>
+            <button type="button" class="chip" data-value="LAVENDER">라벤더 종이</button>
+            <button type="button" class="chip" data-value="MOONLIGHT">달빛 종이</button>
+          </div>
+        </div>
+
+        <div class="chip-group">
+          <span class="field-label">작은 그림 장식</span>
+          <div class="chips" id="chips-doodle">
+            <button type="button" class="chip active" data-value="CAT">고양이</button>
+            <button type="button" class="chip" data-value="STAR">작은 별</button>
+            <button type="button" class="chip" data-value="FLOWER">꽃송이</button>
+            <button type="button" class="chip" data-value="NONE">없음</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="text-btn" data-close="modal-write">닫기</button>
+          <button id="btn-send-letter" type="button" class="gold-btn">우체통에 넣기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Invite / Share Link Modal -->
+    <div id="modal-invite" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
+      <div class="modal-backdrop" data-close="modal-invite"></div>
+      <div class="modal-panel">
+        <h2 id="invite-modal-title">희망의 숲 초대 링크</h2>
+        <p class="modal-sub">별도 로그인 없이 링크만 보내면 친구가 바로 숲과 편지 우체국으로 입장해요.</p>
+
+        <div class="invite-card">
+          <div class="invite-meta">현재 숲 이름: <strong id="invite-forest-name">희망의 숲</strong></div>
+          <div class="invite-code" id="invite-code-display">HOPE7K3M</div>
+          <div class="invite-actions">
+            <button id="btn-copy-link" type="button" class="gold-btn flex-1">초대 링크 복사</button>
+            <button id="btn-share-link" type="button" class="outline-btn">공유</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="input-join-code">다른 초대 코드 또는 링크로 이동</label>
+        <input id="input-join-code" class="field-input" placeholder="예: HOPE7K3M" />
+        <button id="btn-join-code" type="button" class="outline-btn full-width">초대받은 숲으로 입장</button>
+
+        <div class="modal-actions">
+          <button type="button" class="text-btn" data-close="modal-invite">닫기</button>
+          <button id="btn-new-forest" type="button" class="text-btn gold-text">새 숲 만들기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-backdrop" data-close="modal-settings"></div>
+      <div class="modal-panel">
+        <h2 id="settings-modal-title">희망의 숲 설정</h2>
+
+        <label class="field-label" for="input-my-name">내 닉네임 (편지 서명)</label>
+        <input id="input-my-name" class="field-input" maxlength="40" />
+
+        <label class="field-label" for="input-forest-title">숲 이름</label>
+        <input id="input-forest-title" class="field-input" maxlength="60" />
+
+        <label class="switch-row">
+          <span>잔잔한 숲속 오르골</span>
+          <input id="checkbox-sound" type="checkbox" checked />
+        </label>
+
+        <div class="modal-actions">
+          <button id="btn-settings-invite" type="button" class="text-btn gold-text">초대 링크</button>
+          <div>
+            <button type="button" class="text-btn" data-close="modal-settings">닫기</button>
+            <button id="btn-save-settings" type="button" class="gold-btn">저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
